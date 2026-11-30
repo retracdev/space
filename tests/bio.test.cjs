@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const source = fs.readFileSync(require("node:path").join(__dirname, "../bio.js"), "utf8");
+const source = fs.readFileSync(require("node:path").join(__dirname, "../legacy/v1/bio.js"), "utf8");
 const motionSource = fs.readFileSync(require("node:path").join(__dirname, "../motion.js"), "utf8");
 
 async function loadBio({ reduced = false, search = '', canvasAvailable = true, fontsFail = false } = {}) {

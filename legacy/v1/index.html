@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retrac.space</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="/motion.js"></script>
+<link rel="stylesheet" href="/legacy/header-controls.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="bgcanvas" aria-hidden="true"></canvas>
+<div class="background-veil" aria-hidden="true"></div>
+
+<header class="hero site-content">
+  <div class="header-controls">
+    <nav class="account" id="account" aria-label="Account" aria-busy="true">
+      <span class="account-placeholder" role="status"><span class="sr-only">Checking account status</span></span>
+    </nav>
+  </div>
+  <h1 class="title">
+    <span class="sr-only">retrac.space</span>
+    <canvas id="title" aria-hidden="true"></canvas>
+    <span id="title-letters" class="title-letters"></span>
+  </h1>
+</header>
+
+<main class="site-content">
+  <section class="bio" aria-labelledby="bio-heading">
+    <div class="bio-content" id="bio-content">
+      <div class="bio-copy">
+        <h2 id="bio-heading">Bio</h2>
+        <p>Hi, I'm Carter Welch! Welcome to my little corner of the internet.</p>
+        <p>I'm a developer who loves building things, experimenting with new ideas, and bringing random projects to life. This is where I share what I've been working on, things I've created, and whatever else I find interesting.</p>
+        <p>Thanks for stopping by, and feel free to explore!</p>
+      </div>
+    </div>
+  </section>
+
+<section class="projects" id="projects" aria-label="Featured Projects">
+  <h2 class="projects-heading">
+    <span class="sr-only">Featured Projects</span>
+    <canvas id="projects-title" aria-hidden="true"></canvas>
+  </h2>
+</section>
+
+<section class="projects company" id="company" aria-label="My Company">
+  <h2 class="projects-heading">
+    <span class="sr-only">My Company</span>
+    <canvas id="company-title" aria-hidden="true"></canvas>
+  </h2>
+</section>
+</main>
+
+<canvas id="falling-title" class="falling-title" aria-hidden="true" hidden></canvas>
+<div id="motion-notice" class="motion-notice" role="status" hidden>Unable to play that animation because you have reduce motion on.</div>
+<script src="/background.js"></script>
+<script src="/account.js"></script>
+<script src="bio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

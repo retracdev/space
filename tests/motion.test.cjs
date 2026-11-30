@@ -28,8 +28,8 @@ test('only reduce_motion=true forces motion reduction and marks the CSS override
 });
 
 test('motion settings load before styles and all animation scripts', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '../legacy/v1/index.html'), 'utf8');
   for (const file of ['styles.css', 'background.js', 'bio.js', 'main.js']) {
-    assert.ok(html.indexOf('src="motion.js"') < html.indexOf(file));
+    assert.ok(html.indexOf('src="/motion.js"') < html.indexOf(file));
   }
 });

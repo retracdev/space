@@ -2,12 +2,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const orbits = require('../home-v2/orbits.js');
+const orbits = require('../legacy/v2/orbits.js');
 
-const dir = path.join(__dirname, '../home-v2');
+const dir = path.join(__dirname, '../legacy/v2');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 const space = fs.readFileSync(path.join(dir, 'space.js'), 'utf8');
-const original = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const original = fs.readFileSync(path.join(__dirname, '../legacy/v1/index.html'), 'utf8');
 const close = (a, b) => Math.abs(a - b) < 1e-9;
 
 test('planets travel a full orbit in one period and freeze when time stops', () => {
