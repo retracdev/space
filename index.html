@@ -3,67 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>retrac.space</title>
-<script src="/new-look.js"></script>
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<script src="motion.js"></script>
-<link rel="stylesheet" href="/new-look.css">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<script src="/motion.js"></script>
+<script src="/sunset.js"></script>
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<canvas id="bgcanvas" aria-hidden="true"></canvas>
-<div class="background-veil" aria-hidden="true"></div>
+<!-- Shown once to visitors who opted into the sunset V2 homepage (sunset.js). -->
+<div class="sunset" id="sunset" aria-hidden="true"><canvas></canvas></div>
+<!-- V1's random shader, washed out and faded into the white page below. -->
+<div class="backdrop" aria-hidden="true">
+  <canvas id="bgcanvas"></canvas>
+  <div class="backdrop-fade"></div>
+</div>
 
-<header class="hero site-content">
+<header class="top">
   <div class="header-controls">
-    <button class="new-look-toggle" id="new-look-toggle" type="button" role="switch" aria-checked="false" hidden>Try out the new look</button>
     <nav class="account" id="account" aria-label="Account" aria-busy="true">
       <span class="account-placeholder" role="status"><span class="sr-only">Checking account status</span></span>
     </nav>
   </div>
-  <h1 class="title">
-    <span class="sr-only">retrac.space</span>
-    <canvas id="title" aria-hidden="true"></canvas>
-    <span id="title-letters" class="title-letters"></span>
-  </h1>
+  <h1 class="title"><span class="title-wave" id="title-wave">retrac<span class="dim">.space</span><canvas aria-hidden="true"></canvas></span></h1>
+  <p class="tagline">cool stuff i've made</p>
 </header>
 
-<main class="site-content">
-  <section class="bio" aria-labelledby="bio-heading">
-    <div class="bio-content" id="bio-content">
-      <div class="bio-copy">
-        <h2 id="bio-heading">Bio</h2>
-        <p>Hi, I'm Carter Welch! Welcome to my little corner of the internet.</p>
-        <p>I'm a developer who loves building things, experimenting with new ideas, and bringing random projects to life. This is where I share what I've been working on, things I've created, and whatever else I find interesting.</p>
-        <p>Thanks for stopping by, and feel free to explore!</p>
-      </div>
-    </div>
-  </section>
-
-<section class="projects" id="projects" aria-label="Featured Projects">
-  <h2 class="projects-heading">
-    <span class="sr-only">Featured Projects</span>
-    <canvas id="projects-title" aria-hidden="true"></canvas>
-  </h2>
-</section>
-
-<section class="projects company" id="company" aria-label="My Company">
-  <h2 class="projects-heading">
-    <span class="sr-only">My Company</span>
-    <canvas id="company-title" aria-hidden="true"></canvas>
-  </h2>
-</section>
+<main class="grid-wrap">
+  <h2 class="sr-only">Featured Projects</h2>
+  <ul class="grid">
+    <li>
+      <a class="tile" href="https://soundboard.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #8b6fe0">
+        <span class="frame"><img src="/assets/v3/simple-soundboard.webp" width="836" height="464" alt=""></span>
+        <span class="name">Simple Soundboard</span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://reaction.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #7cc443">
+        <span class="frame"><img src="/assets/v3/reaction-arena.webp" width="836" height="464" alt=""></span>
+        <span class="name">Reaction Arena</span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://toptext.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #f5871f">
+        <span class="frame"><img src="/assets/v3/toptext.webp" width="1200" height="675" alt=""></span>
+        <span class="name">Toptext</span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://glowstudio.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #4b93ea">
+        <span class="frame"><img src="/assets/v3/glow.webp" width="836" height="464" alt=""></span>
+        <span class="name">Glow</span>
+      </a>
+    </li>
+  </ul>
 </main>
 
-<canvas id="falling-title" class="falling-title" aria-hidden="true" hidden></canvas>
-<div id="motion-notice" class="motion-notice" role="status" hidden>Unable to play that animation because you have reduce motion on.</div>
-<script src="background.js"></script>
-<script src="account.js"></script>
-<script src="bio.js"></script>
-<script src="main.js"></script>
+<footer class="site-footer">
+  <p>&copy; Carter Welch, 2026 under the <a href="https://github.com/retracdev/space/blob/main/LICENSE" id="license-link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">MIT License</a></p>
+</footer>
+
+<!-- Opened by license.js; without it the footer link goes straight to the license. -->
+<dialog class="license" id="license-dialog" aria-labelledby="license-title">
+  <div class="license-card">
+    <button class="license-close" id="license-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="license-title">MIT License</h2>
+    <p>The retrac.space source code is licensed under the <a href="https://github.com/retracdev/space/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. You are free to use, modify, and redistribute the code, including for your own website, provided that you retain the original copyright and license notices.</p>
+    <p>The retrac.space branding, logos, and images are not covered by the MIT License and may not be reused without permission.</p>
+    <p>You can view this site's source code on <a href="https://github.com/retracdev/space" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="license sunset-note" id="sunset-dialog" aria-labelledby="sunset-title">
+  <div class="license-card">
+    <button class="license-close" id="sunset-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="sunset-title">The v2 home page has been sunset</h2>
+    <p>Thanks for testing out the v2 home page. Ultimately, I've decided to not use a 3D home page, and instead went with a simple but good looking one. I hope you like it.</p>
+    <p class="sunset-sign">Retrac</p>
+  </div>
+</dialog>
+
+<script src="/background.js"></script>
+<script src="/account.js"></script>
+<script src="/home.js"></script>
+<script src="/popup.js"></script>
+<script src="/license.js"></script>
 </body>
 </html>

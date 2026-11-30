@@ -4,13 +4,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'home-v3/index.html'), 'utf8');
-const home = fs.readFileSync(path.join(root, 'home-v3/home.js'), 'utf8');
-const css = fs.readFileSync(path.join(root, 'home-v3/home.css'), 'utf8');
-const v2 = fs.readFileSync(path.join(root, 'home-v2/index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const home = fs.readFileSync(path.join(root, 'home.js'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'home.css'), 'utf8');
+const v2 = fs.readFileSync(path.join(root, 'legacy/v2/index.html'), 'utf8');
 const hrefs = source => [...source.matchAll(/<a class="tile" href="([^"]+)"/g)].map(m => m[1]);
 
-test('V3 lists the V2 projects in order, without the Rickroll or company cards', () => {
+test('the homepage lists the V2 projects in order, without the Rickroll or company cards', () => {
   const v2Links = [...v2.matchAll(/data-kind="Featured project"[^>]*>\s*<a href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(hrefs(html), v2Links.filter(href => !href.includes('surprise.')));
   assert.doesNotMatch(html, /surprise\.retrac\.space|Rickroll|retraclabs\.io|Retrac Labs/);
@@ -51,13 +51,16 @@ test('Inter is the page font, Space Grotesk stays on the logo, and the footer cr
 });
 
 test('the MIT License link opens an animated popup that explains what the license covers', () => {
-  const license = fs.readFileSync(path.join(root, 'home-v3/license.js'), 'utf8');
+  const license = fs.readFileSync(path.join(root, 'license.js'), 'utf8');
   assert.match(html, /<a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE" id="license-link"[^>]*aria-haspopup="dialog">MIT License<\/a>/);
   assert.match(html, /<dialog class="license" id="license-dialog" aria-labelledby="license-title">/);
   assert.match(html, /branding, logos, and images are not covered by the MIT License and may not be reused without permission\./);
   assert.match(html, /source code on <a href="https:\/\/github\.com\/retracdev\/space"[^>]*>GitHub<\/a>\./);
-  assert.ok(html.indexOf('src="./license.js"') > html.indexOf('id="license-dialog"'));
+  assert.ok(html.indexOf('src="/license.js"') > html.indexOf('id="license-dialog"'));
   assert.match(license, /event\.metaKey \|\| event\.ctrlKey/, 'modified clicks still follow the link');
-  assert.match(license, /if \(!motion\.matches\) dialog\.classList\.add\("is-opening"\)/);
+  assert.match(license, /popup\.open\(link\)/, 'the card grows out of the link');
+  const popup = fs.readFileSync(path.join(root, 'popup.js'), 'utf8');
+  assert.match(popup, /if \(!motion\.matches\) dialog\.classList\.add\("is-opening"\)/);
+  assert.ok(html.indexOf('src="/popup.js"') < html.indexOf('src="/license.js"'));
   assert.match(css, /\.license\.is-opening \{ animation: license-in/);
 });

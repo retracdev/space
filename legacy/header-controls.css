@@ -1,0 +1,11 @@
+/* Shared by the legacy V1 and V2 homepages. */
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-width: 0;
+  font-size: 14px;
+}
+.header-controls .account { min-width: 0; max-width: 100%; }

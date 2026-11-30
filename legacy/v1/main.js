@@ -344,33 +344,33 @@ motionPreference.addEventListener("change", () => {
 const projects = [
   {
     name: "Simple Soundboard",
-    video: "assets/simple-soundboard-loop.mp4",
+    video: "/assets/simple-soundboard-loop.mp4",
     href: "https://soundboard.retrac.space/",
   },
   {
     name: "Reaction Arena",
-    video: "assets/reaction-arena-loop.mp4",
+    video: "/assets/reaction-arena-loop.mp4",
     href: "https://reaction.retrac.space/",
   },
   {
     name: "Toptext",
-    video: "assets/toptext-loop.mp4",
+    video: "/assets/toptext-loop.mp4",
     href: "https://toptext.retrac.space/",
   },
   {
     name: "Glow",
-    video: "assets/glow-loop.mp4",
+    video: "/assets/glow-loop.mp4",
     href: "https://glowstudio.retrac.space/",
   },
   {
     name: "Retrac's Rickroll",
-    video: "assets/retrac-rickroll-loop.mp4#t=0.45",
+    video: "/assets/retrac-rickroll-loop.mp4#t=0.45",
     href: "https://surprise.retrac.space/",
   },
   {
     name: "Retrac Labs",
     section: "company",
-    video: "assets/retrac-labs-loop.mp4",
+    video: "/assets/retrac-labs-loop.mp4",
     href: "https://retraclabs.io/?utm_source=retrac.space&utm_medium=referral&utm_campaign=personal_site",
   },
 ];

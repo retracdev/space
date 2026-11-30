@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const source = fs.readFileSync(path.join(__dirname, "../main.js"), "utf8");
+const source = fs.readFileSync(path.join(__dirname, "../legacy/v1/main.js"), "utf8");
 const motionSource = fs.readFileSync(path.join(__dirname, "../motion.js"), "utf8");
 
 function loadCards(reduceMotion = false, dpr = 1, search = '') {
@@ -288,7 +288,7 @@ test("reduced motion blocks activation, shows the notice, and resets its dismiss
   assert.equal(timers.has(firstTimer), false);
   timers.get(vm.runInContext("titleFall.noticeTimer", context))();
   assert.equal(motionNotice.hidden, true);
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy/v1/index.html"), "utf8");
   assert.ok(html.includes('role="status" hidden>Unable to play that animation because you have reduce motion on.</div>'));
 });
 
@@ -329,7 +329,7 @@ test("Simple Soundboard leads the featured projects and Retrac Labs sits alone u
   assert.equal(cards.length, 6);
   vm.runInContext("sizeTitle(); drawTitle()", context);
   assert.equal(companyTitle.context.draws.at(-1)[0].context.text.at(-1)[0], "My Company");
-  const html = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../legacy/v1/index.html"), "utf8");
   assert.ok(html.indexOf('id="company"') > html.indexOf('id="projects"'), "company section follows the projects");
 });
 
@@ -427,7 +427,7 @@ test("the full-card referral link and reduced-motion playback are preserved", ()
   assert.equal(rickroll.el.target, "_blank");
   assert.equal(rickroll.el.rel, "noopener noreferrer");
   assert.ok(rickroll.el.html.includes("<h2>Retrac's Rickroll</h2>"));
-  assert.ok(rickroll.el.html.includes('src="assets/retrac-rickroll-loop.mp4#t=0.45"'));
+  assert.ok(rickroll.el.html.includes('src="/assets/retrac-rickroll-loop.mp4#t=0.45"'));
   assert.equal(rickroll.video.playCalls, 0);
   assert.ok(!rickroll.el.html.includes("autoplay"));
 });
