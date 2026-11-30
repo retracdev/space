@@ -64,11 +64,23 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; Carter Welch, 2026 under the <a href="https://github.com/retracdev/space/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></p>
+  <p>&copy; Carter Welch, 2026 under the <a href="https://github.com/retracdev/space/blob/main/LICENSE" id="license-link" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">MIT License</a></p>
 </footer>
+
+<!-- Opened by license.js; without it the footer link goes straight to the license. -->
+<dialog class="license" id="license-dialog" aria-labelledby="license-title">
+  <div class="license-card">
+    <button class="license-close" id="license-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="license-title">MIT License</h2>
+    <p>The retrac.space source code is licensed under the <a href="https://github.com/retracdev/space/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. You are free to use, modify, and redistribute the code, including for your own website, provided that you retain the original copyright and license notices.</p>
+    <p>The retrac.space branding, logos, and images are not covered by the MIT License and may not be reused without permission.</p>
+    <p>You can view this site's source code on <a href="https://github.com/retracdev/space" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </div>
+</dialog>
 
 <script src="/background.js"></script>
 <script src="/account.js"></script>
 <script src="./home.js"></script>
+<script src="./license.js"></script>
 </body>
 </html>

@@ -49,3 +49,15 @@ test('Inter is the page font, Space Grotesk stays on the logo, and the footer cr
   assert.match(css, /\.title \{[^}]*font-family: "Space Grotesk"/);
   assert.match(html, /<footer class="site-footer">\s*<p>&copy; Carter Welch, 2026 under the <a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE"[^>]*>MIT License<\/a><\/p>/);
 });
+
+test('the MIT License link opens an animated popup that explains what the license covers', () => {
+  const license = fs.readFileSync(path.join(root, 'home-v3/license.js'), 'utf8');
+  assert.match(html, /<a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE" id="license-link"[^>]*aria-haspopup="dialog">MIT License<\/a>/);
+  assert.match(html, /<dialog class="license" id="license-dialog" aria-labelledby="license-title">/);
+  assert.match(html, /branding, logos, and images are not covered by the MIT License and may not be reused without permission\./);
+  assert.match(html, /source code on <a href="https:\/\/github\.com\/retracdev\/space"[^>]*>GitHub<\/a>\./);
+  assert.ok(html.indexOf('src="./license.js"') > html.indexOf('id="license-dialog"'));
+  assert.match(license, /event\.metaKey \|\| event\.ctrlKey/, 'modified clicks still follow the link');
+  assert.match(license, /if \(!motion\.matches\) dialog\.classList\.add\("is-opening"\)/);
+  assert.match(css, /\.license\.is-opening \{ animation: license-in/);
+});
