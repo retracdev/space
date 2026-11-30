@@ -321,14 +321,10 @@ button.tile {
   width: 15px;
   height: 15px;
   overflow: visible;
-  fill: none;
-  stroke: #ffd257;
+  color: #ffd257;
   stroke-width: 2.4;
-  stroke-linecap: round;
 }
-.unlock-icon rect { fill: #ffd257; stroke: none; }
-.unlock-icon .unlock-hole { stroke: #141218; stroke-width: 2; }
-/* The open shackle gives a little wiggle every few seconds. */
+/* Lucide's lock-open icon. Its open shackle gives a little wiggle every few seconds. */
 .unlock-shackle {
   transform-box: fill-box;
   transform-origin: 0 100%;

@@ -73,7 +73,7 @@ test('Digital Tug of War sits before Toptext as a coming-soon tile with a countd
   // 5:25 PM Mountain (MST, UTC-7) on Monday, November 30, 2026.
   assert.match(tile, /data-unlock="2026-12-01T00:25:00Z"/);
   assert.match(tile, /<span class="name">Digital Tug of War<\/span>/);
-  assert.match(tile, /<span class="soon-badge"><svg class="unlock-icon"[\s\S]*<time class="countdown"/);
+  assert.match(tile, /<span class="soon-badge"><svg class="unlock-icon lucide lucide-lock-open"[\s\S]*<time class="countdown"/);
   const image = tile.match(/<img src="([^"]+)"/)[1];
   assert.ok(fs.existsSync(path.join(root, image)), image);
   assert.match(html, /<h2 id="soon-title">Digital Tug of War is coming soon<\/h2>\s*<p>Digital Tug of War is coming soon\. Check back later\.<\/p>\s*<p class="soon-countdown">/);
