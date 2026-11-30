@@ -64,3 +64,39 @@ test('the MIT License link opens an animated popup that explains what the licens
   assert.ok(html.indexOf('src="/popup.js"') < html.indexOf('src="/license.js"'));
   assert.match(css, /\.license\.is-opening \{ animation: license-in/);
 });
+
+test('Digital Tug of War sits before Toptext as a coming-soon tile with a countdown popup', () => {
+  const soon = fs.readFileSync(path.join(root, 'soon.js'), 'utf8');
+  const tile = html.match(/<button class="tile tile-soon"[\s\S]*?<\/button>/)[0];
+  assert.ok(html.indexOf('id="soon-tile"') < html.indexOf('href="https://toptext.retrac.space/"'));
+  assert.ok(html.indexOf('href="https://reaction.retrac.space/"') < html.indexOf('id="soon-tile"'));
+  // 5:25 PM Mountain (MST, UTC-7) on Monday, November 30, 2026.
+  assert.match(tile, /data-unlock="2026-12-01T00:25:00Z"/);
+  assert.match(tile, /<span class="name">Digital Tug of War<\/span>/);
+  assert.match(tile, /<span class="soon-badge"><svg class="unlock-icon lucide lucide-lock-open"[\s\S]*<time class="countdown"/);
+  const image = tile.match(/<img src="([^"]+)"/)[1];
+  assert.ok(fs.existsSync(path.join(root, image)), image);
+  assert.match(html, /<h2 id="soon-title">Digital Tug of War is coming soon<\/h2>\s*<p>Digital Tug of War is coming soon\. Check back later\.<\/p>\s*<p class="soon-countdown">/);
+  assert.ok(html.indexOf('src="/popup.js"') < html.indexOf('src="/soon.js"'));
+  assert.match(soon, /createPopup\(dialog/, 'same animated popup as the license');
+  assert.match(css, /\.soon-badge \{[^}]*animation: soon-badge-in/);
+});
+
+test('the countdown formats hours, minutes and seconds and stops at zero', () => {
+  const soon = fs.readFileSync(path.join(root, 'soon.js'), 'utf8');
+  const clock = { textContent: '' };
+  const timers = [];
+  const now = Date.parse('2026-12-01T00:25:00Z') - (26 * 3600 + 3 * 60 + 9) * 1000;
+  const context = {
+    Date: { now: () => now, parse: Date.parse },
+    Number, String, Math,
+    setTimeout: (fn) => timers.push(fn),
+    document: {
+      getElementById: id => id === 'soon-tile' ? { dataset: { unlock: '2026-12-01T00:25:00Z' } } : null,
+      querySelectorAll: () => [clock],
+    },
+  };
+  require('node:vm').runInNewContext(soon, context);
+  assert.equal(clock.textContent, '26:03:09');
+  assert.equal(timers.length, 1);
+});

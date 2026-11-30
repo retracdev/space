@@ -6,6 +6,10 @@ The homepage (`index.html`, with `home.css`, `home.js`, `license.js` and
 top and fades into a white page, and the logo has the V1 pixel wave on hover.
 The footer's MIT License link opens a popup.
 
+Digital Tug of War is a coming-soon tile. `soon.js` counts its corner badge
+down to the tile's `data-unlock` time, and clicking it opens a popup with a
+bigger countdown.
+
 The old homepages are archived under `legacy/`: the original card page at
 `/legacy/v1/` and the three.js solar system (V2) at `/legacy/v2/`. Nothing
 links to them. `/home-v2/` and `/home-v3/` now forward to `/`.
