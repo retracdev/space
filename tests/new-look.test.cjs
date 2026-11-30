@@ -87,11 +87,23 @@ test('blocked cookies still allow switching and HTTP development omits Secure', 
 });
 
 test('both homepages load the redirect early and put the switch before the account region', () => {
-  for (const file of ['index.html', 'home-v2/index.html']) {
+  for (const file of ['index.html', 'home-v2/index.html', 'home-v3/index.html']) {
     const html = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     assert.ok(html.indexOf('src="/new-look.js"') < html.indexOf('<body>'));
     assert.ok(html.indexOf('id="new-look-toggle"') < html.indexOf('id="account"'));
     assert.match(html, /role="switch"[^>]*>Try out the new look<\/button>/);
     assert.ok(html.includes('href="/new-look.css"'));
   }
+});
+
+test('V3 keeps the switch pointed at V2 and is never redirected', () => {
+  for (const pathname of ['/home-v3', '/home-v3/', '/home-v3/index.html']) {
+    const v3 = page(pathname, 'retrac_new_look=1');
+    assert.deepEqual(v3.redirects, []);
+    assert.equal(v3.attributes['aria-checked'], 'false');
+  }
+  const v3 = page('/home-v3/');
+  v3.events.click();
+  assert.match(v3.writes[0], /^retrac_new_look=1;/);
+  assert.deepEqual(v3.redirects, ['/home-v2/?reduce_motion=true#projects']);
 });
