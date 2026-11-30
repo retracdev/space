@@ -102,6 +102,11 @@ body {
   line-height: 1;
 }
 .title .dim { color: var(--muted); }
+/* home.js redraws the title on a canvas for V1's cursor-following pixel wave.
+   The HTML text stays in place (transparent) for selection and screen readers. */
+.title-wave { position: relative; display: inline-block; }
+.title-wave canvas { position: absolute; pointer-events: none; }
+.title-wave.wave-ready, .title-wave.wave-ready .dim { color: transparent; }
 .tagline {
   margin-top: 14px;
   font-size: clamp(17px, 2vw, 21px);
@@ -135,17 +140,12 @@ body {
   box-shadow: 0 1px 2px rgba(20, 18, 24, .06);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
-.frame img, .frame canvas {
+.frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* home.js draws the pixel ripple on a canvas over the image once it decodes. */
-.frame { position: relative; }
-.frame canvas { position: absolute; inset: 0; opacity: 0; }
-.pixel-ready .frame canvas { opacity: 1; }
-.pixel-ready .frame img { visibility: hidden; }
 .name {
   display: block;
   margin-top: 10px;
@@ -153,8 +153,8 @@ body {
   font-size: 17px;
   font-weight: 500;
 }
-.tile:hover .frame, .tile.active .frame {
-  transform: translateY(-4px);
+.tile:hover .frame {
+  transform: translateY(-4px) rotate(-.6deg);
   box-shadow: 0 14px 28px rgba(20, 18, 24, .14);
 }
 .tile:active .frame { transform: translateY(-1px) scale(.99); }
@@ -172,9 +172,8 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .frame { transition: none; }
-  .tile:hover .frame, .tile.active .frame, .tile:active .frame { transform: none; }
+  .tile:hover .frame, .tile:active .frame { transform: none; }
 }
 :root[data-reduce-motion="true"] .frame { transition: none; }
 :root[data-reduce-motion="true"] .tile:hover .frame,
-:root[data-reduce-motion="true"] .tile.active .frame,
 :root[data-reduce-motion="true"] .tile:active .frame { transform: none; }

@@ -13,7 +13,7 @@ still, camera moves are instant and previews stay paused. There is no motion
 toggle.
 
 A third, in-progress homepage lives at `/home-v3/` (`home-v3/index.html`). It
-is a light grid of image cards that use the V1 pixel ripple on hover. The V1 random shader shows at the top and fades
+is a light grid of image cards, and the logo has the V1 pixel wave on hover. The V1 random shader shows at the top and fades
 into a white page. It is not linked from anywhere yet. Its “Try out the new
 look” switch still goes to `/home-v2/`.
 

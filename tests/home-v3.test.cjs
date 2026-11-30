@@ -33,11 +33,12 @@ test('the backdrop reuses the V1 shader', () => {
   assert.ok(html.indexOf('src="/motion.js"') < html.indexOf('src="/background.js"'));
 });
 
-test('cards use the V1 pixel ripple, and reduced motion skips the animation', () => {
-  assert.match(home, /const MAX_PIXEL = 16;/);
-  assert.match(home, /const LEVELS = \[10, 6, 4, 2, 1\];/);
-  assert.match(home, /motion\.matches\s*\?\s*target/);
-  // The real image stays visible until the canvas has something to show.
-  assert.match(css, /\.pixel-ready \.frame img \{ visibility: hidden; \}/);
-  assert.match(home, /el\.classList\.add\("pixel-ready"\)/);
+test('the logo gets the V1 pixel wave on hover, and cards stay plain images', () => {
+  assert.match(html, /<h1 class="title"><span class="title-wave" id="title-wave">retrac<span class="dim">\.space<\/span><canvas aria-hidden="true"><\/canvas><\/span><\/h1>/);
+  assert.match(home, /const radius = fs \* 0\.72;/);
+  assert.match(home, /if \(!wave\.ready \|\| motion\.matches \|\| event\.pointerType === "touch"\) return;/);
+  // The HTML title only turns transparent once the canvas copy is drawn.
+  assert.match(css, /\.title-wave\.wave-ready, \.title-wave\.wave-ready \.dim \{ color: transparent; \}/);
+  assert.doesNotMatch(home, /\.tile|pixel-ready/);
+  assert.doesNotMatch(css, /pixel-ready|\.frame canvas/);
 });
