@@ -12,6 +12,11 @@ With reduced motion (system setting or `?reduce_motion=true`), orbits stand
 still, camera moves are instant and previews stay paused. There is no motion
 toggle.
 
+A third, in-progress homepage lives at `/home-v3/` (`home-v3/index.html`). It
+is a light grid of image cards. The V1 random shader shows at the top and fades
+into a white page. It is not linked from anywhere yet. Its “Try out the new
+look” switch still goes to `/home-v2/`.
+
 Run the non-browser checks with `node --test tests/*.test.cjs`.
 
 Use “Try out the new look” before the account controls to switch homepages.

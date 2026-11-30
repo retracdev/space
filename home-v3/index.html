@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>retrac.space</title>
+<script src="/new-look.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="/motion.js"></script>
+<link rel="stylesheet" href="/new-look.css">
+<link rel="stylesheet" href="./home.css">
+</head>
+<body>
+<!-- V1's random shader, washed out and faded into the white page below. -->
+<div class="backdrop" aria-hidden="true">
+  <canvas id="bgcanvas"></canvas>
+  <div class="backdrop-fade"></div>
+</div>
+
+<header class="top">
+  <div class="header-controls">
+    <button class="new-look-toggle" id="new-look-toggle" type="button" role="switch" aria-checked="false" hidden>Try out the new look</button>
+    <nav class="account" id="account" aria-label="Account" aria-busy="true">
+      <span class="account-placeholder" role="status"><span class="sr-only">Checking account status</span></span>
+    </nav>
+  </div>
+  <h1 class="title">retrac<span class="dim">.space</span></h1>
+  <p class="tagline">things I've built, by Carter Welch</p>
+</header>
+
+<main class="grid-wrap">
+  <h2 class="sr-only">Featured Projects</h2>
+  <ul class="grid">
+    <li>
+      <a class="tile" href="https://soundboard.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #8b6fe0">
+        <span class="frame"><img src="/assets/v3/simple-soundboard.webp" width="836" height="464" alt=""></span>
+        <span class="name">Simple Soundboard</span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://reaction.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #7cc443">
+        <span class="frame"><img src="/assets/v3/reaction-arena.webp" width="836" height="464" alt=""></span>
+        <span class="name">Reaction Arena</span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://toptext.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #f5871f">
+        <span class="frame"><img src="/assets/v3/toptext.webp" width="1200" height="675" alt=""></span>
+        <span class="name">Toptext</span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://glowstudio.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #4b93ea">
+        <span class="frame"><img src="/assets/v3/glow.webp" width="836" height="464" alt=""></span>
+        <span class="name">Glow</span>
+      </a>
+    </li>
+    <li>
+      <a class="tile" href="https://surprise.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #e5484d">
+        <span class="frame"><video src="/assets/retrac-rickroll-loop.mp4#t=0.45" muted loop playsinline preload="metadata" aria-hidden="true" data-autoplay></video></span>
+        <span class="name">Retrac's Rickroll</span>
+      </a>
+    </li>
+  </ul>
+</main>
+
+<script src="/background.js"></script>
+<script src="/account.js"></script>
+<script src="./home.js"></script>
+</body>
+</html>
