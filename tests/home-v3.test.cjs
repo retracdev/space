@@ -42,3 +42,10 @@ test('the logo gets the V1 pixel wave on hover, and cards stay plain images', ()
   assert.doesNotMatch(home, /\.tile|pixel-ready/);
   assert.doesNotMatch(css, /pixel-ready|\.frame canvas/);
 });
+
+test('Inter is the page font, Space Grotesk stays on the logo, and the footer credits the MIT License', () => {
+  assert.match(html, /family=Inter:wght@[^"&]+&amp;family=Space\+Grotesk:wght@700|family=Inter:wght@[^"&]+&family=Space\+Grotesk:wght@700/);
+  assert.match(css, /body \{[^}]*font-family: "Inter"/);
+  assert.match(css, /\.title \{[^}]*font-family: "Space Grotesk"/);
+  assert.match(html, /<footer class="site-footer">\s*<p>&copy; Carter Welch, 2026 under the <a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE"[^>]*>MIT License<\/a><\/p>/);
+});

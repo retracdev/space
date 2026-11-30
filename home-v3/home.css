@@ -13,7 +13,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
-  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
   isolation: isolate;
 }
 
@@ -96,6 +96,7 @@ body {
 }
 
 .title {
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: clamp(52px, 10vw, 112px);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -117,8 +118,19 @@ body {
 .grid-wrap {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px 96px;
+  padding: 0 24px 72px;
 }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 0 24px 40px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.site-footer a { color: var(--fg); text-underline-offset: 3px; }
+.site-footer a:hover { text-decoration-thickness: 2px; }
+.site-footer a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
 .grid {
   list-style: none;
   display: grid;
@@ -168,7 +180,7 @@ body {
   .grid { grid-template-columns: 1fr; gap: 24px; }
   .top { padding-top: 112px; }
   .header-controls { left: 16px; right: 16px; max-width: none; }
-  .grid-wrap { padding-left: 16px; padding-right: 16px; }
+  .grid-wrap, .site-footer { padding-left: 16px; padding-right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .frame { transition: none; }
