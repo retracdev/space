@@ -12,14 +12,15 @@ const hrefs = source => [...source.matchAll(/<a class="tile" href="([^"]+)"/g)].
 
 test('the homepage lists the V2 projects in order, without the Rickroll or company cards', () => {
   const v2Links = [...v2.matchAll(/data-kind="Featured project"[^>]*>\s*<a href="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(hrefs(html), v2Links.filter(href => !href.includes('surprise.')));
+  // Digital Tug of War is new in V3, so it isn't in the V2 list.
+  assert.deepEqual(hrefs(html).filter(href => !href.includes('tugofwar.')), v2Links.filter(href => !href.includes('surprise.')));
   assert.doesNotMatch(html, /surprise\.retrac\.space|Rickroll|retraclabs\.io|Retrac Labs/);
   assert.match(html, /<p class="tagline">cool stuff i've made<\/p>/);
 });
 
 test('every tile has a visible name, opens safely and its image exists', () => {
   const tiles = [...html.matchAll(/<a class="tile"([\s\S]*?)<\/a>/g)].map(m => m[1]);
-  assert.equal(tiles.length, 4);
+  assert.equal(tiles.length, 5);
   for (const tile of tiles) {
     assert.match(tile, /target="_blank" rel="noopener noreferrer"/);
     assert.match(tile, /<span class="name">[^<]+<\/span>/);
@@ -65,38 +66,13 @@ test('the MIT License link opens an animated popup that explains what the licens
   assert.match(css, /\.license\.is-opening \{ animation: license-in/);
 });
 
-test('Digital Tug of War sits before Toptext as a coming-soon tile with a countdown popup', () => {
-  const soon = fs.readFileSync(path.join(root, 'soon.js'), 'utf8');
-  const tile = html.match(/<button class="tile tile-soon"[\s\S]*?<\/button>/)[0];
-  assert.ok(html.indexOf('id="soon-tile"') < html.indexOf('href="https://toptext.retrac.space/"'));
-  assert.ok(html.indexOf('href="https://reaction.retrac.space/"') < html.indexOf('id="soon-tile"'));
-  // 5:25 PM Mountain (MST, UTC-7) on Monday, November 30, 2026.
-  assert.match(tile, /data-unlock="2026-12-01T00:25:00Z"/);
+test('Digital Tug of War sits between Reaction Arena and Toptext and links to its site', () => {
+  const tile = html.match(/<a class="tile" href="https:\/\/tugofwar\.retrac\.space\/"[\s\S]*?<\/a>/)[0];
+  assert.ok(html.indexOf('href="https://reaction.retrac.space/"') < html.indexOf('href="https://tugofwar.retrac.space/"'));
+  assert.ok(html.indexOf('href="https://tugofwar.retrac.space/"') < html.indexOf('href="https://toptext.retrac.space/"'));
   assert.match(tile, /<span class="name">Digital Tug of War<\/span>/);
-  assert.match(tile, /<span class="soon-badge"><svg class="unlock-icon lucide lucide-lock-open"[\s\S]*<time class="countdown"/);
   const image = tile.match(/<img src="([^"]+)"/)[1];
   assert.ok(fs.existsSync(path.join(root, image)), image);
-  assert.match(html, /<h2 id="soon-title">Digital Tug of War is coming soon<\/h2>\s*<p>Digital Tug of War is coming soon\. Check back later\.<\/p>\s*<p class="soon-countdown">/);
-  assert.ok(html.indexOf('src="/popup.js"') < html.indexOf('src="/soon.js"'));
-  assert.match(soon, /createPopup\(dialog/, 'same animated popup as the license');
-  assert.match(css, /\.soon-badge \{[^}]*animation: soon-badge-in/);
-});
-
-test('the countdown formats hours, minutes and seconds and stops at zero', () => {
-  const soon = fs.readFileSync(path.join(root, 'soon.js'), 'utf8');
-  const clock = { textContent: '' };
-  const timers = [];
-  const now = Date.parse('2026-12-01T00:25:00Z') - (26 * 3600 + 3 * 60 + 9) * 1000;
-  const context = {
-    Date: { now: () => now, parse: Date.parse },
-    Number, String, Math,
-    setTimeout: (fn) => timers.push(fn),
-    document: {
-      getElementById: id => id === 'soon-tile' ? { dataset: { unlock: '2026-12-01T00:25:00Z' } } : null,
-      querySelectorAll: () => [clock],
-    },
-  };
-  require('node:vm').runInNewContext(soon, context);
-  assert.equal(clock.textContent, '26:03:09');
-  assert.equal(timers.length, 1);
+  assert.doesNotMatch(html, /soon-tile|soon-dialog|soon\.js|countdown/);
+  assert.ok(!fs.existsSync(path.join(root, 'soon.js')));
 });
