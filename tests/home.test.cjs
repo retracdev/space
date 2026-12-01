@@ -47,7 +47,7 @@ test('Inter is the page font, Space Grotesk stays on the logo, and the footer cr
   assert.match(html, /family=Inter:wght@[^"&]+&amp;family=Space\+Grotesk:wght@700|family=Inter:wght@[^"&]+&family=Space\+Grotesk:wght@700/);
   assert.match(css, /body \{[^}]*font-family: "Inter"/);
   assert.match(css, /\.title \{[^}]*font-family: "Space Grotesk"/);
-  assert.match(html, /<footer class="site-footer">\s*<p>&copy; Carter Welch, 2026 under the <a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE"[^>]*>MIT License<\/a><\/p>/);
+  assert.match(html, /<footer class="site-footer">[\s\S]*?<\/button>\s*<p>&copy; Carter Welch, 2026 under the <a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE"[^>]*>MIT License<\/a><\/p>/);
 });
 
 test('the MIT License link opens an animated popup that explains what the license covers', () => {

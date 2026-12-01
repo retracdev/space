@@ -429,7 +429,8 @@
 
   // ---------- The update screen ----------
   // The favicon pops up on black with a bar under it, the same as Simple Soundboard's loading
-  // screen. Its styles live inside it, so they survive the <head> being swapped.
+  // screen, but in the favicon's yellow. Its styles live inside it, so they survive the
+  // <head> being swapped.
 
   const SPLASH_CSS = `
 .live-splash {
@@ -446,7 +447,7 @@
 .live-splash__icon {
   width: 112px;
   height: 112px;
-  filter: drop-shadow(0 10px 34px rgba(171, 143, 255, 0.35));
+  filter: drop-shadow(0 10px 34px rgba(255, 231, 157, 0.3));
   animation: live-splash-pop .6s cubic-bezier(.2, 1.4, .4, 1) .08s backwards;
   transition: transform .55s cubic-bezier(.5, 0, .2, 1), opacity .45s ease-in;
 }
@@ -462,8 +463,8 @@
 .live-splash__fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #6442c9, #ab8fff);
-  box-shadow: 0 0 12px rgba(171, 143, 255, 0.7);
+  background: linear-gradient(90deg, #f5c542, #ffe79d);
+  box-shadow: 0 0 12px rgba(255, 231, 157, 0.7);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .3s cubic-bezier(.2, .8, .2, 1);

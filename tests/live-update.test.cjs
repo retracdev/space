@@ -27,10 +27,12 @@ test('a normal page load has no loading screen; the updater builds its own', () 
   assert.doesNotMatch(html, /data-update-splash|live-splash/);
   assert.match(updater, /setAttribute\('data-update-splash', ''\)/);
   assert.match(updater, /\.live-splash__fill/);
+  assert.match(updater, /linear-gradient\(90deg, #f5c542, #ffe79d\)/, 'the bar is the favicon yellow');
+  assert.doesNotMatch(updater, /171, 143, 255|#6442c9|#ab8fff/);
 });
 
-test('Check for Updates sits in the footer and runs after the updater and toasts', () => {
-  assert.match(html, /<footer class="site-footer">[\s\S]*id="check-updates"[\s\S]*<\/footer>/);
+test('Check for Updates sits in the footer above the copyright, after the updater and toasts', () => {
+  assert.match(html, /<footer class="site-footer">[\s\S]*id="check-updates"[\s\S]*<p>&copy;[\s\S]*<\/footer>/);
   assert.match(html, /<button class="update-check" id="check-updates" type="button" hidden>/);
   assert.ok(html.indexOf('src="/toasts.js"') < html.indexOf('src="/updates.js"'));
   assert.ok(html.indexOf('src="/updates.js"') > html.indexOf('id="check-updates"'));
