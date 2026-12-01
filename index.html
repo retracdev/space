@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <!-- Copied from version.yml by the "Sync version" workflow. Edit version.yml, not this. -->
-<meta name="retrac-version" content="3.1">
+<meta name="retrac-version" content="3.2">
 <!-- Live updates. Loads first so it can track and shut down everything the page starts. -->
 <script src="/live-update.js" data-live-update></script>
 <title>retrac.space</title>
@@ -53,14 +53,10 @@
       </a>
     </li>
     <li>
-      <!-- Coming soon: soon.js counts down to data-unlock and opens #soon-dialog. -->
-      <button class="tile tile-soon" type="button" id="soon-tile" data-unlock="2026-12-01T00:25:00Z" aria-haspopup="dialog" style="--accent: #7b5cf0">
-        <span class="frame">
-          <img src="/assets/v3/digital-tug-of-war.webp" width="862" height="480" alt="">
-          <span class="soon-badge"><svg class="unlock-icon lucide lucide-lock-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path class="unlock-shackle" d="M7 11V7a5 5 0 0 1 9.9-1"/></svg><span class="sr-only">Unlocks in </span><time class="countdown" datetime="2026-12-01T00:25:00Z">--:--:--</time></span>
-        </span>
+      <a class="tile" href="https://tugofwar.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #7b5cf0">
+        <span class="frame"><img src="/assets/v3/digital-tug-of-war.webp" width="862" height="480" alt=""></span>
         <span class="name">Digital Tug of War</span>
-      </button>
+      </a>
     </li>
     <li>
       <a class="tile" href="https://toptext.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #f5871f">
@@ -97,15 +93,6 @@
   </div>
 </dialog>
 
-<dialog class="license soon" id="soon-dialog" aria-labelledby="soon-title">
-  <div class="license-card">
-    <button class="license-close" id="soon-close" type="button" aria-label="Close">&times;</button>
-    <h2 id="soon-title">Digital Tug of War is coming soon</h2>
-    <p>Digital Tug of War is coming soon. Check back later.</p>
-    <p class="soon-countdown"><svg class="unlock-icon lucide lucide-lock-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path class="unlock-shackle" d="M7 11V7a5 5 0 0 1 9.9-1"/></svg><span class="sr-only">Unlocks in </span><time class="countdown" datetime="2026-12-01T00:25:00Z">--:--:--</time></p>
-  </div>
-</dialog>
-
 <dialog class="license sunset-note" id="sunset-dialog" aria-labelledby="sunset-title">
   <div class="license-card">
     <button class="license-close" id="sunset-close" type="button" aria-label="Close">&times;</button>
@@ -120,7 +107,6 @@
 <script src="/home.js"></script>
 <script src="/popup.js"></script>
 <script src="/license.js"></script>
-<script src="/soon.js"></script>
 <script src="/toasts.js"></script>
 <script src="/updates.js"></script>
 </body>
