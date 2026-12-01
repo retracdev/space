@@ -10,6 +10,8 @@
     powerPreference: 'low-power',
   });
   if (!gl) return; // Keep the solid CSS background on unsupported devices.
+  // A live update starts a new context, so give this one back instead of waiting for GC.
+  window.RetracLiveUpdate?.onDispose(() => gl.getExtension('WEBGL_lose_context')?.loseContext());
 
   const RES = 2;
   const MAX_PIXELS = 8e6;

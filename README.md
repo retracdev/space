@@ -20,6 +20,18 @@ homepage with a black starfield for them and opens a note explaining the
 change. Closing it clears the cookie, and the starfield pixelates away to
 reveal the page. With reduced motion, the page shows at once.
 
+The homepage updates itself in place, using the same mechanism as Simple
+Soundboard. `version.yml` holds the published version. Every 30 seconds an open
+tab (`live-update.js`) reads it, and when it's newer it downloads the new page,
+then swaps it in without reloading. During the swap it shows the favicon on
+black with a progress bar. Normal page loads show no loading screen. The
+footer's Check for Updates button (`updates.js`) runs the same swap on demand,
+and `toasts.js` says when it's done. To publish an update, raise the version in
+`version.yml`. The "Sync version" workflow copies it into the
+`<meta name="retrac-version">` tag, or run `bun scripts/set-version.cjs 3.2` to
+set both yourself. Page scripts must not declare top-level `let`, `const` or
+`class`, since an update runs them again in the same page.
+
 Run the non-browser checks with `node --test tests/*.test.cjs`.
 
 > [!IMPORTANT]
