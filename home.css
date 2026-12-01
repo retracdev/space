@@ -140,12 +140,17 @@ body {
 .site-footer a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
 
 /* ---------- Check for Updates (updates.js) ---------- */
+/* The button sits in the grid's bottom padding: the footer moves up by exactly the button's
+   height plus its gap, so the copyright line stays where it was and nothing needs scrolling. */
+.site-footer { --update-check-space: 46px; }
+.site-footer:has(.update-check:not([hidden])) { margin-top: calc(-1 * var(--update-check-space)); }
 .update-check {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 14px;
-  padding: 7px 16px;
+  height: 32px;
+  margin-bottom: 14px; /* 32px + 14px = --update-check-space */
+  padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #fff;
