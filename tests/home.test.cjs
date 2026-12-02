@@ -12,15 +12,15 @@ const hrefs = source => [...source.matchAll(/<a class="tile" href="([^"]+)"/g)].
 
 test('the homepage lists the V2 projects in order, without the Rickroll or company cards', () => {
   const v2Links = [...v2.matchAll(/data-kind="Featured project"[^>]*>\s*<a href="([^"]+)"/g)].map(m => m[1]);
-  // Digital Tug of War is new in V3, so it isn't in the V2 list.
-  assert.deepEqual(hrefs(html).filter(href => !href.includes('tugofwar.')), v2Links.filter(href => !href.includes('surprise.')));
+  // Digital Tug of War and Navigator are new in V3, so they aren't in the V2 list.
+  assert.deepEqual(hrefs(html).filter(href => !/tugofwar\.|navigator\./.test(href)), v2Links.filter(href => !href.includes('surprise.')));
   assert.doesNotMatch(html, /surprise\.retrac\.space|Rickroll|retraclabs\.io|Retrac Labs/);
   assert.match(html, /<p class="tagline">cool stuff i've made<\/p>/);
 });
 
 test('every tile has a visible name, opens safely and its image exists', () => {
   const tiles = [...html.matchAll(/<a class="tile"([\s\S]*?)<\/a>/g)].map(m => m[1]);
-  assert.equal(tiles.length, 5);
+  assert.equal(tiles.length, 6);
   for (const tile of tiles) {
     assert.match(tile, /target="_blank" rel="noopener noreferrer"/);
     assert.match(tile, /<span class="name">[^<]+<\/span>/);
@@ -75,4 +75,11 @@ test('Digital Tug of War sits between Reaction Arena and Toptext and links to it
   assert.ok(fs.existsSync(path.join(root, image)), image);
   assert.doesNotMatch(html, /soon-tile|soon-dialog|soon\.js|countdown/);
   assert.ok(!fs.existsSync(path.join(root, 'soon.js')));
+});
+
+test('Navigator is the last card and links to its site', () => {
+  assert.equal(hrefs(html).at(-1), 'https://navigator.retrac.space/');
+  const tile = html.match(/<a class="tile" href="https:\/\/navigator\.retrac\.space\/"[\s\S]*?<\/a>/)[0];
+  assert.match(tile, /src="\/assets\/v3\/navigator\.webp"/);
+  assert.match(tile, /<span class="name">Navigator<\/span>/);
 });
