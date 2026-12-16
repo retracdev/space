@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <!-- Copied from version.yml by the "Sync version" workflow. Edit version.yml, not this. -->
-<meta name="retrac-version" content="3.3">
+<meta name="retrac-version" content="3.4">
 <!-- Live updates. Loads first so it can track and shut down everything the page starts. -->
 <script src="/live-update.js" data-live-update></script>
 <title>retrac.space</title>
@@ -51,6 +51,16 @@
         <span class="frame"><img src="/assets/v3/reaction-arena.webp" width="836" height="464" alt=""></span>
         <span class="name">Reaction Arena</span>
       </a>
+    </li>
+    <li>
+      <!-- Coming soon: soon.js opens #soon-dialog out of the card. -->
+      <button class="tile tile-soon" type="button" id="soon-tile" aria-haspopup="dialog" style="--accent: #3f86f0">
+        <span class="frame">
+          <img src="/assets/v3/crowdline.webp" width="1280" height="720" alt="">
+          <span class="soon-badge"><svg class="soon-icon lucide lucide-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>Coming soon</span>
+        </span>
+        <span class="name">Crowdline</span>
+      </button>
     </li>
     <li>
       <a class="tile" href="https://tugofwar.retrac.space/" target="_blank" rel="noopener noreferrer" style="--accent: #7b5cf0">
@@ -99,6 +109,19 @@
   </div>
 </dialog>
 
+<dialog class="license soon" id="soon-dialog" aria-labelledby="soon-title">
+  <div class="license-card">
+    <button class="license-close" id="soon-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="soon-title">Coming Soon: Crowdline</h2>
+    <p class="soon-tagline"><em>Great minds think alike. Does yours?</em></p>
+    <p>Crowdline is an upcoming daily game where the goal is to figure out how other people think. Every day, you'll get eight questions where you'll have to predict the most popular answer, the least popular answer, or even the percentage of people who chose a certain answer.</p>
+    <p>Every result is based on real responses from real people, collected through surveys before the questions appear in the game.</p>
+    <p>Compete with friends, build your daily streak, track your stats, and climb the global leaderboard.</p>
+    <p>Before Crowdline launches, you'll be able to participate in surveys and help shape future daily challenges.</p>
+    <p><strong>Coming soon.</strong></p>
+  </div>
+</dialog>
+
 <dialog class="license sunset-note" id="sunset-dialog" aria-labelledby="sunset-title">
   <div class="license-card">
     <button class="license-close" id="sunset-close" type="button" aria-label="Close">&times;</button>
@@ -113,6 +136,7 @@
 <script src="/home.js"></script>
 <script src="/popup.js"></script>
 <script src="/license.js"></script>
+<script src="/soon.js"></script>
 <script src="/toasts.js"></script>
 <script src="/updates.js"></script>
 </body>

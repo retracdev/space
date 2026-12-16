@@ -373,6 +373,71 @@ body {
 .tile:focus-visible { outline: none; }
 .tile:focus-visible .frame { outline: 3px solid var(--fg); outline-offset: 4px; }
 
+/* ---------- Coming-soon tile (soon.js) ---------- */
+/* A button rather than a link: there's nowhere to go yet, so it opens a popup. */
+button.tile {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tile-soon .frame { position: relative; }
+/* A dark tab tucked into the card's top-right corner. The pseudo-elements are
+   inverted corners, so it reads as cut out of the frame rather than stuck on. */
+.soon-badge {
+  --tab: rgba(20, 18, 24, .86);
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px 8px 11px;
+  border-bottom-left-radius: 14px;
+  background: var(--tab);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1;
+  animation: soon-badge-in .7s .35s cubic-bezier(.2, 1.3, .3, 1) both;
+}
+.soon-badge::before, .soon-badge::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 0 100%, transparent 13.5px, var(--tab) 14px);
+}
+.soon-badge::before { top: 0; left: -14px; }
+.soon-badge::after { right: 0; bottom: -14px; }
+@keyframes soon-badge-in {
+  from { transform: translate(100%, -100%); }
+  to { transform: none; }
+}
+/* Lucide's hourglass. It flips over every few seconds. */
+.soon-icon {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  color: #ffd257;
+  stroke-width: 2.4;
+  animation: soon-flip 4s 1.2s ease-in-out infinite;
+}
+@keyframes soon-flip {
+  0%, 80% { transform: none; }
+  95%, 100% { transform: rotate(180deg); }
+}
+.soon .soon-tagline { font-size: 17px; }
+@media (prefers-reduced-motion: reduce) {
+  .soon-badge, .soon-icon { animation: none; }
+}
+:root[data-reduce-motion="true"] .soon-badge,
+:root[data-reduce-motion="true"] .soon-icon { animation: none; }
+
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

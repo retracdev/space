@@ -73,8 +73,7 @@ test('Digital Tug of War sits between Reaction Arena and Toptext and links to it
   assert.match(tile, /<span class="name">Digital Tug of War<\/span>/);
   const image = tile.match(/<img src="([^"]+)"/)[1];
   assert.ok(fs.existsSync(path.join(root, image)), image);
-  assert.doesNotMatch(html, /soon-tile|soon-dialog|soon\.js|countdown/);
-  assert.ok(!fs.existsSync(path.join(root, 'soon.js')));
+  assert.doesNotMatch(html, /countdown/);
 });
 
 test('Navigator is the last card and links to its site', () => {
@@ -82,4 +81,20 @@ test('Navigator is the last card and links to its site', () => {
   const tile = html.match(/<a class="tile" href="https:\/\/navigator\.retrac\.space\/"[\s\S]*?<\/a>/)[0];
   assert.match(tile, /src="\/assets\/v3\/navigator\.webp"/);
   assert.match(tile, /<span class="name">Navigator<\/span>/);
+});
+
+test('Crowdline sits after Reaction Arena as a coming-soon tile that opens an animated popup', () => {
+  const soon = fs.readFileSync(path.join(root, 'soon.js'), 'utf8');
+  const tile = html.match(/<button class="tile tile-soon"[\s\S]*?<\/button>/)[0];
+  assert.ok(html.indexOf('href="https://reaction.retrac.space/"') < html.indexOf('id="soon-tile"'));
+  assert.ok(html.indexOf('id="soon-tile"') < html.indexOf('href="https://tugofwar.retrac.space/"'));
+  assert.match(tile, /<span class="name">Crowdline<\/span>/);
+  assert.match(tile, /<span class="soon-badge"><svg class="soon-icon[^"]*"[\s\S]*?<\/svg>Coming soon<\/span>/);
+  const image = tile.match(/<img src="([^"]+)"/)[1];
+  assert.ok(fs.existsSync(path.join(root, image)), image);
+  assert.match(html, /<h2 id="soon-title">Coming Soon: Crowdline<\/h2>\s*<p class="soon-tagline"><em>Great minds think alike\. Does yours\?<\/em><\/p>/);
+  assert.match(html, /<p><strong>Coming soon\.<\/strong><\/p>\s*<\/div>\s*<\/dialog>/);
+  assert.ok(html.indexOf('src="/popup.js"') < html.indexOf('src="/soon.js"'));
+  assert.match(soon, /createPopup\(dialog/, 'same animated popup as the license');
+  assert.match(css, /\.soon-badge \{[^}]*animation: soon-badge-in/);
 });
