@@ -48,7 +48,7 @@ test('Inter is the page font, Space Grotesk stays on the logo, and the footer cr
   assert.match(html, /family=Inter:wght@[^"&]+&amp;family=Space\+Grotesk:wght@700|family=Inter:wght@[^"&]+&family=Space\+Grotesk:wght@700/);
   assert.match(css, /body \{[^}]*font-family: "Inter"/);
   assert.match(css, /\.title \{[^}]*font-family: "Space Grotesk"/);
-  assert.match(html, /<footer class="site-footer">[\s\S]*?<\/button>\s*<p>&copy; Carter Welch, 2026 under the <a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE"[^>]*>MIT License<\/a><\/p>/);
+  assert.match(html, /<footer class="site-footer">[\s\S]*?<\/button>\s*<p>&copy; Carter Welch, 2026 &mdash; <span id="copyright-year">\d{4}<\/span> under the <a href="https:\/\/github\.com\/retracdev\/space\/blob\/main\/LICENSE"[^>]*>MIT License<\/a><\/p>/);
 });
 
 test('the MIT License link opens an animated popup that explains what the license covers', () => {
@@ -97,4 +97,13 @@ test('Crowdline sits after Reaction Arena as a coming-soon tile that opens an an
   assert.ok(html.indexOf('src="/popup.js"') < html.indexOf('src="/soon.js"'));
   assert.match(soon, /createPopup\(dialog/, 'same animated popup as the license');
   assert.match(css, /\.soon-badge \{[^}]*animation: soon-badge-in/);
+});
+
+test('the footer copyright runs from 2026 to the current year', () => {
+  const year = { textContent: '' };
+  const document = { getElementById: id => (id === 'copyright-year' ? year : null) };
+  class FakeDate { getFullYear() { return 2031; } }
+  new Function('document', 'Date', fs.readFileSync(path.join(root, 'footer.js'), 'utf8'))(document, FakeDate);
+  assert.equal(year.textContent, 2031);
+  assert.ok(html.indexOf('src="/footer.js"') > html.indexOf('id="copyright-year"'));
 });
