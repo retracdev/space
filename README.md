@@ -4,7 +4,8 @@ A little space for all the cool things I've built.
 The homepage (`index.html`, with `home.css`, `home.js`, `license.js` and
 `popup.js`) is a light grid of image cards. The V1 random shader shows at the
 top and fades into a white page, and the logo has the V1 pixel wave on hover.
-The footer's MIT License link opens a popup.
+The footer's MIT License link opens a popup, and `footer.js` keeps its copyright
+range on the current year.
 
 Crowdline is a coming-soon tile with a corner badge. Clicking it opens a
 popup about the game (`soon.js`).
